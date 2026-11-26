@@ -1,13 +1,12 @@
-import Image from "next/image";
-import Link from "next/link";
+/* eslint-disable @next/next/no-img-element */
 
-import { ArrowRight, CalendarDays, Clock, MapPin, Music2 } from "lucide-react";
+import { ArrowRight, CalendarDays, Clock, MapPin } from "lucide-react";
 
 export function HomeUpcomingEvents() {
   return (
     <section className="bg-background py-16 sm:py-20 lg:py-24">
-      <div className="mx-auto max-w-7xl px-5">
-        {/* CABEÇALHO */}
+      <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+        {/* Cabeçalho da seção */}
         <div className="mb-10 sm:mb-12">
           <div className="max-w-2xl">
             <p className="text-xs font-semibold uppercase tracking-[0.24em] text-primary">
@@ -15,7 +14,7 @@ export function HomeUpcomingEvents() {
             </p>
 
             <h2 className="mt-4 font-heading text-3xl font-semibold text-foreground sm:text-4xl">
-              Próximos Eventos em Poranga
+              Próximo Evento em Poranga
             </h2>
 
             <p className="mt-4 max-w-xl text-base leading-7 text-muted-foreground">
@@ -25,109 +24,68 @@ export function HomeUpcomingEvents() {
           </div>
         </div>
 
-        {/* EVENTO */}
-        <article
-          className="
-            overflow-hidden
-            rounded-[28px]
-            border
-            border-primary/10
-            bg-secondary/35
-            lg:grid
-            lg:grid-cols-[0.8fr_1.2fr]
-          "
-        >
-          {/* IMAGEM */}
-          <div
-            className="
-              relative
-              min-h-[380px]
-              overflow-hidden
-              bg-muted
-              sm:min-h-[480px]
-              lg:min-h-[520px]
-            "
-          >
-            <Image
-              src="/calvagada/eventoalenobeat.jpeg"
-              alt="2ª Grande Cavalgada de Poranga"
-              fill
-              sizes="(min-width: 1024px) 40vw, 100vw"
-              className="object-cover"
-            />
-
-            <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-black/5 to-transparent" />
-
-            {/* DATA */}
-            <div
+        {/* Card do evento */}
+        <article className="overflow-hidden rounded-[28px] border border-primary/10 bg-secondary/35 lg:flex lg:min-h-[560px]">
+          {/* Imagem */}
+          <div className="w-full overflow-hidden bg-muted lg:w-[45%] lg:shrink-0">
+            <img
+              src="/eventos/natal-de-luz-2026.png"
+              alt="Cartaz oficial do Natal de Luz 2026 em Poranga, com destaque para a chegada do Papai Noel"
               className="
-                absolute
-                left-5
-                top-5
-                flex
-                h-[74px]
-                w-[74px]
-                flex-col
-                items-center
-                justify-center
-                rounded-2xl
-                bg-background/95
-                shadow-md
-                backdrop-blur-md
+                block
+                h-auto
+                w-full
+                object-cover
+                sm:max-h-[560px]
+                lg:h-[560px]
+                lg:max-h-none
+                lg:object-cover
+                lg:object-center
               "
-            >
-              <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-primary">
-                Set
-              </span>
-
-              <span className="font-heading text-3xl font-semibold leading-none text-foreground">
-                05
-              </span>
-            </div>
-
-            <div className="absolute bottom-5 left-5">
-              <span
-                className="
-                  rounded-full
-                  border
-                  border-white/20
-                  bg-black/30
-                  px-4
-                  py-2
-                  text-xs
-                  font-semibold
-                  uppercase
-                  tracking-[0.16em]
-                  text-white
-                  backdrop-blur-md
-                "
-              >
-                Próximo evento
-              </span>
-            </div>
+            />
           </div>
 
-          {/* CONTEÚDO */}
-          <div className="flex flex-col justify-center p-6 sm:p-9 lg:p-12">
+          {/* Conteúdo */}
+          <div
+            className="
+              flex
+              min-w-0
+              flex-1
+              flex-col
+              justify-center
+              p-6
+              sm:p-9
+              lg:w-[55%]
+              lg:px-10
+              lg:py-12
+              xl:px-14
+              xl:py-14
+            "
+          >
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">
-              05 de setembro
+              05 DE DEZEMBRO
             </p>
 
-            <h3 className="mt-4 font-heading text-3xl font-semibold leading-tight text-foreground sm:text-4xl">
-              2ª Grande Cavalgada de Poranga
+            <h3 className="mt-4 font-heading text-3xl font-semibold leading-tight text-foreground sm:text-4xl lg:text-5xl">
+              Natal de Luz 2026
             </h3>
 
-            <p className="mt-5 max-w-xl text-base leading-7 text-muted-foreground">
-              Um encontro de tradição, cultura e música que reúne vaqueiros,
-              moradores e visitantes para mais uma edição da Grande Cavalgada de
-              Poranga.
+            <p className="mt-5 max-w-2xl text-base leading-7 text-muted-foreground">
+              O clima natalino chega a Poranga com mais uma edição do
+              tradicional Natal de Luz. A programação tem início com a chegada
+              do Papai Noel, reunindo famílias e visitantes em uma noite
+              especial na Praça Matriz.
             </p>
 
-            {/* INFORMAÇÕES */}
-            <div className="mt-8 grid gap-5 sm:grid-cols-2">
+            {/* Data e horário */}
+            <div className="mt-9 grid gap-6 sm:grid-cols-2">
+              {/* Data */}
               <div className="flex items-start gap-3">
-                <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary/10">
-                  <CalendarDays className="size-5 text-primary" />
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/10">
+                  <CalendarDays
+                    aria-hidden="true"
+                    className="h-5 w-5 text-primary"
+                  />
                 </div>
 
                 <div>
@@ -136,81 +94,53 @@ export function HomeUpcomingEvents() {
                   </p>
 
                   <p className="mt-1 font-medium text-foreground">
-                    05 de setembro de 2026
+                    <time dateTime="2026-12-05">05 de dezembro de 2026</time>
                   </p>
+
+                  <p className="mt-1 text-sm text-muted-foreground">Sábado</p>
                 </div>
               </div>
 
+              {/* Horário */}
               <div className="flex items-start gap-3">
-                <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary/10">
-                  <Clock className="size-5 text-primary" />
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/10">
+                  <Clock aria-hidden="true" className="h-5 w-5 text-primary" />
                 </div>
 
                 <div>
                   <p className="text-xs uppercase tracking-wider text-muted-foreground">
-                    Início
+                    Horário
                   </p>
 
                   <p className="mt-1 font-medium text-foreground">
-                    Cavalgada às 10h
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-3 sm:col-span-2">
-                <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary/10">
-                  <MapPin className="size-5 text-primary" />
-                </div>
-
-                <div>
-                  <p className="text-xs uppercase tracking-wider text-muted-foreground">
-                    Local
-                  </p>
-
-                  <p className="mt-1 font-medium text-foreground">
-                    Padre Cícero — BR-404
+                    A partir das 18h
                   </p>
                 </div>
               </div>
             </div>
 
-            {/* ATRAÇÕES */}
-            <div className="mt-8 border-t border-primary/10 pt-7">
-              <div className="flex items-center gap-2">
-                <Music2 className="size-5 text-primary" />
-
-                <p className="text-sm font-semibold uppercase tracking-[0.12em] text-foreground">
-                  Atrações musicais
-                </p>
+            {/* Local */}
+            <div className="mt-7 flex items-start gap-3">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/10">
+                <MapPin aria-hidden="true" className="h-5 w-5 text-primary" />
               </div>
 
-              <div className="mt-5 grid gap-3 sm:grid-cols-2">
-                <div className="rounded-2xl bg-background px-5 py-4">
-                  <p className="font-heading text-lg font-semibold text-foreground">
-                    Allê no Beat
-                  </p>
+              <div>
+                <p className="text-xs uppercase tracking-wider text-muted-foreground">
+                  Local
+                </p>
 
-                  <p className="mt-1 text-sm text-muted-foreground">
-                    Forró Cachorro
-                  </p>
-                </div>
-
-                <div className="rounded-2xl bg-background px-5 py-4">
-                  <p className="font-heading text-lg font-semibold text-foreground">
-                    Emerson Cantor
-                  </p>
-
-                  <p className="mt-1 text-sm text-muted-foreground">
-                    &amp; Forró Diferente
-                  </p>
-                </div>
+                <p className="mt-1 font-medium text-foreground">Praça Matriz</p>
               </div>
             </div>
 
             {/* CTA */}
-            <div className="mt-8">
-              <Link
-                href="/eventos/cavalgada"
+            <div className="mt-9">
+              <a
+                href="https://maps.app.goo.gl/XrvwHxQZdAKL21LD8"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Como chegar à Praça Matriz"
                 className="
                   group
                   inline-flex
@@ -224,15 +154,19 @@ export function HomeUpcomingEvents() {
                   font-semibold
                   text-primary-foreground
                   shadow-md
-                  transition-all
-                  duration-300
-                  hover:-translate-y-0.5
-                  hover:shadow-lg
+                  transition
+                  hover:bg-primary/90
+                  focus-visible:outline-2
+                  focus-visible:outline-offset-4
+                  focus-visible:outline-primary
                 "
               >
-                Conhecer o evento
-                <ArrowRight className="size-5 transition-transform duration-300 group-hover:translate-x-1" />
-              </Link>
+                Como chegar
+                <ArrowRight
+                  aria-hidden="true"
+                  className="h-5 w-5 transition-transform group-hover:translate-x-1 motion-reduce:transform-none"
+                />
+              </a>
             </div>
           </div>
         </article>
