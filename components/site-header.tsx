@@ -51,20 +51,20 @@ export function SiteHeader() {
           )}
         >
           <Image
-            src="/brasao-poranga.jpg"
+            src="/brasaonatal/brasaonatalinoporanga.png"
             alt="Visite Poranga"
             width={72}
             height={72}
             priority
             className="
-      h-14
+      h-[61px]
       w-auto
       object-contain
       transition-transform
       duration-300
       group-hover:scale-105
 
-      lg:h-16
+      lg:h-[69px]
     "
           />
 
